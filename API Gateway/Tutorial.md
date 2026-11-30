@@ -31,3 +31,22 @@
 
 
 
+## DEPLOY THE API
+
+<img width="750" height="412" alt="image" src="https://github.com/user-attachments/assets/6a0b4f50-afc6-461a-8613-3b183a537115" />
+
+
+
+<img width="503" height="407" alt="image" src="https://github.com/user-attachments/assets/b5f1cdfc-d0cb-4183-a46b-e2201efd747a" />
+
+
+
+
+<img width="639" height="303" alt="image" src="https://github.com/user-attachments/assets/f40a9c37-f107-44f2-8148-d13639e052b8" />
+
+
+
+
+## POSTMAN Testing
+
+<img width="581" height="331" alt="image" src="https://github.com/user-attachments/assets/6d69c63d-686e-458d-abb1-7c08f332850f" />
