@@ -560,3 +560,6 @@ Volume.
 ## Select Instance & Device Name & Then attach volume
 
 <img width="638" height="367" alt="image" src="https://github.com/user-attachments/assets/af91ed99-e3a5-461b-8723-5a45a2da1eb6" />
+
+<img width="1080" height="354" alt="1000253370" src="https://github.com/user-attachments/assets/6c99d962-759f-4cab-a159-bfd88ec755ce" />
+<img width="1080" height="416" alt="1000253367" src="https://github.com/user-attachments/assets/66d285bf-f4bf-4e52-a61c-aeba2c39d03e" />
