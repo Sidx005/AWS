@@ -555,3 +555,8 @@ Volume.
 
 
 <img width="469" height="333" alt="image" src="https://github.com/user-attachments/assets/0db6376c-78ed-47a9-b554-08bf50e0e88a" />
+
+
+## Select Instance & Device Name & Then attach volume
+
+<img width="638" height="367" alt="image" src="https://github.com/user-attachments/assets/af91ed99-e3a5-461b-8723-5a45a2da1eb6" />
