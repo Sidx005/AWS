@@ -277,5 +277,98 @@ Exam scenario: You need to run a PowerShell script across 200 Windows instances 
 <img width="474" height="207" alt="image" src="https://github.com/user-attachments/assets/f4310d29-a154-47f2-ad23-56f11eadfafc" />
 
 
-8. 
+# **AWS Systems Manager (SSM) Parameter Store**
 
+## **1. What is Parameter Store?**
+
+- Secure, serverless storage for configuration data and secrets.
+- Can store plain-text or encrypted parameters.
+- Uses **AWS KMS** to encrypt sensitive parameters.
+- Scalable, durable and easy to access using AWS SDK.
+- Supports parameter version tracking.
+- Security managed through IAM.
+- Integrates with EventBridge and CloudFormation.
+
+## **2. Encryption and Security**
+
+- **String:** Stores plain-text configuration.
+- **SecureString:** Stores encrypted configuration/secrets using KMS.
+- Applications need IAM permissions to access parameters.
+- For SecureString, applications also need permission to use the underlying KMS key for decryption.
+
+## **3. Parameter Hierarchy**
+
+Parameters can be organized using paths:
+
+```plaintext
+/my-department/my-app/dev/DB-URL
+/my-department/my-app/dev/DB-password
+
+/my-department/my-app/prod/DB-URL
+/my-department/my-app/prod/DB-password
+```
+
+**Benefits:**
+
+- Organizes parameters by department, application and environment.
+- Simplifies IAM policies using path-based access.
+- Allows applications to access only their required parameters.
+
+## **4. Integration with Other AWS Services**
+
+| AWS Service     | Integration                                      |
+| --------------- | ------------------------------------------------ |
+| IAM             | Controls access to parameters                    |
+| KMS             | Encrypts and decrypts SecureString parameters    |
+| EventBridge     | Sends notifications for parameter policies       |
+| CloudFormation  | Uses Parameter Store values as stack inputs      |
+| Secrets Manager | Allows referencing Secrets Manager secrets       |
+| Lambda / EC2    | Applications retrieve parameters using IAM roles |
+
+## **5. AWS Public Parameters**
+
+- AWS provides public parameters through Parameter Store.
+- Example: Retrieve the latest Amazon Linux 2 AMI ID for a specific region.
+
+## **6. Parameter Tiers**
+
+| Feature            | Standard      | Advanced                                         |
+| ------------------ | ------------- | ------------------------------------------------ |
+| Maximum size       | 4 KB          | 8 KB                                             |
+| Parameter policies | Not supported | Supported                                        |
+| Cost               | Free          | $0.05 per parameter/month (as stated in lecture) |
+
+## **7. Parameter Policies (Advanced Only)**
+
+Parameter policies help manage parameter expiration and updates.
+
+| Policy                 | Purpose                                                            |
+| ---------------------- | ------------------------------------------------------------------ |
+| Expiration             | Automatically expires a parameter at a specified time              |
+| ExpirationNotification | Notifies before a parameter expires                                |
+| NoChangeNotification   | Notifies if a parameter hasn't been updated for a specified period |
+
+- Notifications are integrated with Amazon EventBridge.
+- Multiple policies can be assigned to a parameter.
+
+**Examples:**
+
+- Expiration: Delete a parameter after a specified date.
+- ExpirationNotification: Notify 15 days before expiration.
+- NoChangeNotification: Notify if a password hasn't been updated for 20 days.
+
+## **Important for DOP-C02**
+
+Remember these key points:
+
+1. Parameter Store is part of AWS Systems Manager.
+2. `String` = Plain text; `SecureString` = KMS encrypted.
+3. IAM controls access; KMS controls encryption/decryption.
+4. Supports hierarchical parameter paths.
+5. Standard = 4 KB; Advanced = 8 KB.
+6. Parameter policies are available only in Advanced tier.
+7. EventBridge handles parameter policy notifications.
+8. CloudFormation can retrieve Parameter Store values.
+9. AWS public parameters can provide the latest AMI IDs.
+
+**Exam tip:** Understand the difference between SSM Parameter Store and AWS Secrets Manager, particularly secret rotation, encryption, pricing and parameter policies.
