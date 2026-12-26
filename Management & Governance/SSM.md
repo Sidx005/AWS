@@ -436,3 +436,147 @@ attachments/assets/df4b6318-484c-44b7-aa0f-574540890232" />
 
 <img width="481" height="277" alt="image" src="https://github.com/user-attachments/assets/8f357dea-973e-4866-9f04-ae6a25bb2a15" />
 
+# **SSM Parameter Store – Hands-on Practice**
+
+## **1. Creating Parameters**
+
+Navigate to **AWS Systems Manager → Parameter Store → Create parameter**.
+
+Parameters are organized using hierarchical paths.
+
+Example:
+
+```plaintext
+/my-app/dev/db-url
+/my-app/dev/db-password
+/my-app/prod/db-url
+/my-app/prod/db-password
+```
+
+- `/my-app` → Application
+- `/dev` → Development environment
+- `/prod` → Production environment
+- `db-url` / `db-password` → Parameter names
+
+## **2. Parameter Tiers**
+
+| Feature               | Standard | Advanced |
+| --------------------- | -------- | -------- |
+| Maximum parameters    | 10,000   | 100,000  |
+| Maximum value size    | 4 KB     | 8 KB     |
+| Cross-account sharing | No       | Yes      |
+| Parameter policies    | No       | Yes      |
+
+## **3. Parameter Types**
+
+| Type         | Purpose                 | Example           |
+| ------------ | ----------------------- | ----------------- |
+| String       | Plain-text value        | Database URL      |
+| StringList   | Comma-separated strings | `dev,prod,test`   |
+| SecureString | KMS-encrypted value     | Database password |
+
+**Encryption:**
+
+- SecureString uses AWS KMS.
+- Default key: `alias/aws/ssm`.
+- You can also use a customer-managed KMS key.
+- IAM and KMS permissions are required to retrieve and decrypt SecureString values.
+
+## **4. Version History**
+
+- Every parameter starts with Version 1.
+- Updating a parameter creates a new version.
+- Previous versions can be viewed through Parameter Store.
+- Useful for tracking configuration changes.
+
+## **5. AWS CLI Commands**
+
+Open **AWS CloudShell** (AWS CLI is pre-installed).
+
+### **A. Get Parameters**
+
+Retrieve multiple parameters by name.
+
+```bash
+aws ssm get-parameters \
+  --names "/my-app/dev/db-url" "/my-app/dev/db-password"
+```
+
+- String values are returned as plain text.
+- SecureString values remain encrypted by default.
+
+### **B. Get Parameters with Decryption**
+
+```bash
+aws ssm get-parameters \
+  --names "/my-app/dev/db-url" "/my-app/dev/db-password" \
+  --with-decryption
+```
+
+- `--with-decryption` decrypts SecureString parameters.
+- Requires permission to decrypt using the associated KMS key.
+
+### **C. Get Parameters by Path**
+
+Retrieve all parameters under a specific path.
+
+```bash
+aws ssm get-parameters-by-path \
+  --path "/my-app/dev"
+```
+
+Returns parameters under the specified development path.
+
+### **D. Recursive Parameter Retrieval**
+
+Retrieve parameters across nested paths.
+
+```bash
+aws ssm get-parameters-by-path \
+  --path "/my-app" \
+  --recursive
+```
+
+Returns parameters under both `/dev` and `/prod`.
+
+### **E. Recursive Retrieval with Decryption**
+
+```bash
+aws ssm get-parameters-by-path \
+  --path "/my-app" \
+  --recursive \
+  --with-decryption
+```
+
+Retrieves all nested parameters and decrypts SecureString values.
+
+## **6. Important CLI Commands – Quick Revision**
+
+| CLI Command / Flag       | Purpose                               |
+| ------------------------ | ------------------------------------- |
+| `get-parameters`         | Retrieve multiple parameters by name  |
+| `get-parameters-by-path` | Retrieve parameters using a hierarchy |
+| `--with-decryption`      | Decrypt SecureString parameters       |
+| `--recursive`            | Retrieve parameters from nested paths |
+| `--names`                | Specify parameter names               |
+| `--path`                 | Specify parameter hierarchy           |
+
+## **7. DOP-C02 Exam Takeaways**
+
+1. Parameter Store supports hierarchical parameter organization.
+2. Standard supports 10,000 parameters (4 KB each).
+3. Advanced supports 100,000 parameters (8 KB each).
+4. SecureString uses KMS encryption.
+5. `--with-decryption` is required to retrieve decrypted SecureString values through these CLI commands.
+6. `get-parameters-by-path` retrieves parameters using their hierarchy.
+7. `--recursive` retrieves parameters from nested paths.
+8. IAM permissions control access, while KMS permissions control decryption.
+
+Remember for exam
+
+**Difference between the commands:**
+
+- `get-parameters` → Retrieve specific parameters by name.
+- `get-parameters-by-path` → Retrieve parameters by hierarchy.
+- `--recursive` → Include nested paths.
+- `--with-decryption` → Decrypt SecureString values.
