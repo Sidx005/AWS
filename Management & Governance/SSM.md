@@ -372,3 +372,67 @@ Remember these key points:
 9. AWS public parameters can provide the latest AMI IDs.
 
 **Exam tip:** Understand the difference between SSM Parameter Store and AWS Secrets Manager, particularly secret rotation, encryption, pricing and parameter policies.
+
+
+
+## Parameter Store
+
+<img width="517" height="288" alt="image" src="https://github.com/user-attachments/assets/af295d06-f8b8-44a5-b3dc-22771c8f5a04" />
+
+
+<img width="478" height="257" alt="image" src="https://github.com/user-attachments/assets/0f90702b-c1bb-4774-ae61-626419e81f85" />
+
+
+## Hands On
+
+<img width="522" height="287" alt="image" src="https://github.com/user-attachments/assets/abaa2a68-ef40-4b01-a4d6-bbf2200f9d30" />
+
+
+<img width="662" height="387" alt="image" src="https://github.com/user-attachments/assets/ea4e8465-304f-4fdf-b13d-d8ba074409f3" />
+
+<img width="690" height="345" alt="image" src="https://github.com/user-attachments/assets/afa60663-5f09-4cc2-97a3-297f3062eea0" />
+
+<img width="701" height="344" alt="image" src="https://github.com/user-attachments/assets/0e48628e-e472-45d9-a4ac-3938696db923" />
+
+<img width="698" height="345" alt="image" src="https://github.com/user-attachments/assets/d25f23c3-bdb5-45b0-9681-636a6ac3cbe6" />
+
+<img width="468" height="280" alt="image" src="https://github.com/user-attachments/assets/e6c43f0e-9aa2-4015-9306-3215c61f2a05" />
+
+<img width="658" height="361" alt="image" src="https://github.com/user-attachments/assets/35c8d704-ac07-48f8-bb55-3df0684acbdc" />
+
+<img width="723" height="359" alt="image" src="https://github.com/user-attachments/assets/d9ff618b-999f-4390-9969-a7b5eaa601f5" />
+
+<img width="660" height="359" alt="image" src="https://github.com/user-attachments/assets/b8f7270d-65c9-4626-8793-746cbd65f11c" />
+
+<img width="481" height="350" alt="image" src="https://github.com/user-attachments/assets/f47e9a13-4a97-4a8a-a9b6-9d3cfd4e285b" />
+
+<img width="683" height="341" alt="image" src="https://github.com/user-attachments/assets/e3c05334-c831-4773-8c5f-7ffa5484ecc2" />
+
+<img width="712" height="358" alt="image" src="https://github.com/user-attachments/assets/fc7c4105-e11f-45b5-b987-7296a52f9083" />
+
+<img width="720" height="374" alt="image" src="https://github.com/user-attachments/assets/734c1174-22be-4ed3-9770-e723cb1ec3d7" />
+
+<img width="596" height="357" alt="image" src="https://github.com/user-attachments/assets/5e33117b-088e-40b5-97cb-41412f6ba160" />
+
+<img width="684" height="292" alt="image" src="https://github.com/user-attachments/assets/c577be2b-5306-45dd-9638-6a94682ad3e9" />
+
+<img width="600" height="222" alt="image" src="https://github.com/user-attachments/assets/e5d51f05-08b0-4d53-b318-08e933f5ae81" />
+
+<img width="784" height="348" alt="image" src="https://github.com/user-attachments/assets/aac6b389-502e-4b6d-9f7b-acdc151a29b6" />
+
+<img width="525" height="359" alt="image" src="https://github.com/user-attachments/assets/6a6e801c-546b-493d-a48a-69557122399b" />
+
+<img width="496" height="318" alt="image" src="https://github.com/user-attachments/assets/5b8f9983-1878-4378-b31a-b6e69534752e" />
+
+
+<!-- To view decryprted values of encrypted values -->
+
+<img width="574" height="204" alt="image" src="https://github.com/user-
+attachments/assets/df4b6318-484c-44b7-aa0f-574540890232" />
+
+<img width="567" height="289" alt="image" src="https://github.com/user-attachments/assets/8deb7a5a-ae24-4d3f-93bf-13a2c81f79eb" />
+
+<img width="539" height="280" alt="image" src="https://github.com/user-attachments/assets/fab46e13-81ea-40d5-819b-e6d9dfee3516" />
+
+<img width="481" height="277" alt="image" src="https://github.com/user-attachments/assets/8f357dea-973e-4866-9f04-ae6a25bb2a15" />
+
