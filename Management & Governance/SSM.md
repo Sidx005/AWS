@@ -1,21 +1,21 @@
 # AWS Systems Manager (SSM)
 
-Lesson	Topic	What you'll learn
-83	Systems Manager overview	What SSM is and how it works
-84	Start EC2 instances with SSM Agent	Agent installation and managed instances
-85	AWS Tags and Resource Groups	Organizing and grouping resources
-86	SSM Documents and Run Command	Running commands remotely
-87	SSM Automations	Automating operational tasks
-88–89	Parameter Store + hands-on	Configuration and secret storage
-90–91	Patch Manager + hands-on	Automated OS patching
-92–93	Session Manager + hands-on	Secure shell access without SSH
-94	SSM Cleanup	Cleaning up lab resources
-95–96	Default Host Management Configuration	Managing EC2 instances without manually configuring instance profiles
-97–98	Hybrid Environments + hands-on	Managing on-premises and non-AWS servers
-99	SSM with IoT Greengrass	Managing edge devices
-100	Automation use cases	Real-world operational workflows
-101	SSM Compliance	Tracking patch and configuration compliance
-
+| Lesson | Topic | What you'll learn |
+|---|---|---|
+| 83 | Systems Manager overview | What SSM is and how it works |
+| 84 | Start EC2 instances with SSM Agent | Agent installation and managed instances |
+| 85 | AWS Tags and Resource Groups | Organizing and grouping resources |
+| 86 | SSM Documents and Run Command | Running commands remotely |
+| 87 | SSM Automations | Automating operational tasks |
+| 88–89 | Parameter Store + hands-on | Configuration and secret storage |
+| 90–91 | Patch Manager + hands-on | Automated OS patching |
+| 92–93 | Session Manager + hands-on | Secure shell access without SSH |
+| 94 | SSM Cleanup | Cleaning up lab resources |
+| 95–96 | Default Host Management Configuration | Managing EC2 instances without manually configuring instance profiles |
+| 97–98 | Hybrid Environments + hands-on | Managing on-premises and non-AWS servers |
+| 99 | SSM with IoT Greengrass | Managing edge devices |
+| 100 | Automation use cases | Real-world operational workflows |
+| 101 | SSM Compliance | Tracking patch and configuration compliance |
 
 ## SSM Overview
 
