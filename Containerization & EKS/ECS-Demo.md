@@ -153,3 +153,119 @@ In ECS inside and outside port has to be same, so only a single port is specifie
 # CREATING CLUSTER
 
 <img width="528" height="284" alt="image" src="https://github.com/user-attachments/assets/21a48346-4208-46b9-87a0-d946a49b1e54" />
+
+
+
+<img width="437" height="305" alt="image" src="https://github.com/user-attachments/assets/b72e63a3-24d2-445c-a9f5-c567dc5942ae" />
+
+
+<img width="442" height="279" alt="image" src="https://github.com/user-attachments/assets/d419d832-a432-4b7e-a4f0-4bb6e141815c" />
+
+<img width="482" height="263" alt="image" src="https://github.com/user-attachments/assets/71b41cd2-d981-4c97-87a7-0681e58222fa" />
+
+<img width="541" height="227" alt="image" src="https://github.com/user-attachments/assets/8bbf4b30-6222-4303-9dad-6642dcd15643" />
+
+
+# CREATING TASK DEFINITIONS
+
+<img width="753" height="451" alt="image" src="https://github.com/user-attachments/assets/5bf100eb-8970-4938-8d5f-9a715fef5e9f" />
+
+
+<img width="693" height="511" alt="image" src="https://github.com/user-attachments/assets/3a6b712f-ddd8-4d6d-b862-5e22a14db751" />
+
+
+<img width="572" height="433" alt="image" src="https://github.com/user-attachments/assets/13ad6bb3-f0f5-47d9-8a7f-4b9d906416ea" />
+
+
+
+<img width="740" height="495" alt="image" src="https://github.com/user-attachments/assets/9dd57b3a-8231-4c0e-bb4a-337b7376392b" />
+
+
+<img width="463" height="230" alt="image" src="https://github.com/user-attachments/assets/ffaa2227-11dd-42c7-8fe4-bb457b2649cd" />
+
+
+<img width="564" height="279" alt="image" src="https://github.com/user-attachments/assets/76bf18ea-51ab-4528-ad82-0815bbd4b942" />
+
+### Successfully created Task Defnition
+
+<img width="915" height="242" alt="image" src="https://github.com/user-attachments/assets/9b9fd44e-c1eb-49a2-9c2c-28d273838aa3" />
+
+<img width="865" height="495" alt="image" src="https://github.com/user-attachments/assets/5751971c-3bd4-4f5d-957b-1a98cf99b19a" />
+
+
+# Creating a Task
+
+## 1. Configure Service
+
+<img width="479" height="467" alt="image" src="https://github.com/user-attachments/assets/9b2c3232-51d2-41db-ad7e-846ed0e01ff7" />
+
+## 2. Configuring Network
+
+<img width="578" height="395" alt="image" src="https://github.com/user-attachments/assets/6993d974-614d-4841-b85f-4da608a39317" />
+
+<img width="458" height="447" alt="image" src="https://github.com/user-attachments/assets/bb8d5cf1-caa4-41a9-807a-ed4b092b98c6" />
+
+<img width="909" height="405" alt="image" src="https://github.com/user-attachments/assets/a353e5be-c2e6-4dcb-a7a0-458a7d9f762e" />
+
+<img width="899" height="387" alt="image" src="https://github.com/user-attachments/assets/23ce3545-28bc-4a41-bbba-651c0751296a" />
+
+<img width="659" height="507" alt="image" src="https://github.com/user-attachments/assets/e11f7bc0-aaa9-4861-8289-9e989ba7528e" />
+
+## 3.Auto Scaling
+
+<img width="659" height="230" alt="image" src="https://github.com/user-attachments/assets/bdd52a95-e5f7-448d-8ab6-0c619cfff387" />
+
+<img width="920" height="446" alt="image" src="https://github.com/user-attachments/assets/2255d113-fb5f-4a28-bc62-48c35c5a6664" />
+
+<img width="832" height="461" alt="image" src="https://github.com/user-attachments/assets/7a3b0366-d100-4689-b1db-a048e46fdd60" />
+
+## Grab pulic IP from task
+
+Each task gets a different IP (which is painful)
+
+<img width="762" height="460" alt="image" src="https://github.com/user-attachments/assets/795939db-cebc-4c2c-8de9-d8f01042d977" />
+
+
+
+## Changig the code to deploy and test new changes
+(Added !!!! after the heading ECS Project 1 !!!!)
+
+<img width="661" height="389" alt="image" src="https://github.com/user-attachments/assets/8f260796-4d4b-4807-8290-49eedf3644a9" />
+
+
+Do a Docker build (sudo docker build . -t kodecloud/ecs-project)
+
+<img width="661" height="389" alt="image" src="https://github.com/user-attachments/assets/7e0ee1e4-aee4-49a7-86cb-993b5671ac9f" />
+
+<img width="535" height="171" alt="image" src="https://github.com/user-attachments/assets/539fc96f-4ea4-43d8-9a15-56b0bb7fcbe3" />
+
+
+<img width="912" height="440" alt="image" src="https://github.com/user-attachments/assets/fba2bcdf-18a1-4896-918d-6b2ad92e49bf" />
+
+
+## Select Update and Force new rdeployment (For pull latest snbd deploy)
+
+<img width="441" height="494" alt="image" src="https://github.com/user-attachments/assets/a8a228b1-4a25-4d3a-93e2-4dfee9ecaa9f" />
+
+## Creating new Revision (Optional)
+
+<img width="1198" height="634" alt="image" src="https://github.com/user-attachments/assets/5d77153c-d3af-4b2f-9d73-bd9bf7204958" />
+
+
+## Update Service
+
+<img width="791" height="368" alt="image" src="https://github.com/user-attachments/assets/a207f8d8-2905-4c08-b2ae-7ee0b091f67e" />
+
+
+<img width="910" height="317" alt="image" src="https://github.com/user-attachments/assets/c69518a0-0a01-4fc1-87fe-b87392b4fba0" />
+
+<img width="899" height="241" alt="image" src="https://github.com/user-attachments/assets/a128e0f1-7b93-4f4e-959a-6fafb02f1198" />
+
+
+## The prev 2 go to shut down state automatically
+
+<img width="904" height="207" alt="image" src="https://github.com/user-attachments/assets/c066c31a-52eb-4ae9-84ec-32f4c5557604" />
+
+
+(Load Balancer IP remins constant and gets updated on updating /changing code, consumers consuming frontend would always point the frontend ip to load balancer ip)
+
