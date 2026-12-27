@@ -1,0 +1,155 @@
+## Sample NodeJS App
+<img width="545" height="245" alt="image" src="https://github.com/user-attachments/assets/64380cc2-4b16-4bfd-98b5-97fc4128fb73" />
+
+
+
+## DockerFile
+
+<img width="438" height="210" alt="image" src="https://github.com/user-attachments/assets/47164c41-1a66-455a-9e2b-2c32e2bc72c5" />
+
+## EXPOSE Port: 3000
+
+
+## AWS ECS 
+
+Creating Clusters using Quickstart Wizard
+
+<img width="583" height="309" alt="image" src="https://github.com/user-attachments/assets/4e3673cb-3c5b-49d5-9f40-b6f69cb2afdc" />
+
+
+## Get Started Exmple
+<img width="491" height="292" alt="image" src="https://github.com/user-attachments/assets/b2cb4413-52f4-428a-a0a7-23e84c2acf1b" />
+
+<img width="469" height="294" alt="image" src="https://github.com/user-attachments/assets/e597ef3e-0efa-4523-a5dc-ea75864a60cf" />
+
+
+- Container Name
+- Image Name
+- Repository Authentication
+- Memory Limits
+- Port Mappings
+
+**Note:** You dont mention 2 ports in ecs like you do in a normal docker run -p 3000:3000
+In ECS inside and outside port has to be same, so only a single port is specified.
+
+
+## HEALTHCHECK
+
+<img width="578" height="243" alt="image" src="https://github.com/user-attachments/assets/ca72c095-2da2-4dd6-9687-2feb933ad1e7" />
+
+
+## ENVIRONMENTS
+
+<img width="491" height="77" alt="image" src="https://github.com/user-attachments/assets/114263c7-dd04-454c-bb93-cb5b8c5a4548" />
+
+
+## STORAGE & LOGGING
+
+<img width="548" height="269" alt="image" src="https://github.com/user-attachments/assets/21a81b2f-91da-466b-b033-6294ed42fd13" />
+
+<img width="528" height="169" alt="image" src="https://github.com/user-attachments/assets/9032ae1e-ff64-4efb-a2c9-15620075cf9f" />
+
+
+## RESOURCE LIMITS
+
+<img width="633" height="130" alt="image" src="https://github.com/user-attachments/assets/4e8c9568-1e7c-4d08-843e-025b90c45ee0" />
+
+
+## CLICK ON THE UPDATE BUTTON
+
+
+
+## DEFINE YOUR SERVICE (LOAD BALANCER TYPE: NONE)
+
+<img width="377" height="214" alt="image" src="https://github.com/user-attachments/assets/3f0ee7ec-6b3f-426b-9a6f-72dfc3789c77" />
+
+<img width="318" height="103" alt="image" src="https://github.com/user-attachments/assets/e29af61f-fca2-491c-8282-72b0fca1ece5" />
+
+<img width="375" height="150" alt="image" src="https://github.com/user-attachments/assets/af53acb4-83f8-415b-81b2-176e228da8d8" />
+
+(It creates separate VPCs)
+
+<img width="362" height="343" alt="image" src="https://github.com/user-attachments/assets/a57a3808-3346-449d-980d-0032d3f21fca" />
+
+
+
+### CREATE SERVICE
+
+<img width="385" height="250" alt="image" src="https://github.com/user-attachments/assets/aeb16427-8477-46fc-b305-e09d86322c9b" />
+
+
+
+## VIEW SERVICE AFTER SUCCESSFUL CREATION
+
+<img width="398" height="268" alt="image" src="https://github.com/user-attachments/assets/a9966a97-a4ca-4bf9-b9c0-2da92e10491b" />
+
+
+## TASK DEFINITIONS
+
+<img width="491" height="323" alt="image" src="https://github.com/user-attachments/assets/28c62960-3e9e-44a8-9a04-3573ea835780" />
+
+<img width="573" height="266" alt="image" src="https://github.com/user-attachments/assets/6e9b2962-3bbd-4ad4-b094-8891daec030d" />
+
+
+## TASK DEFINITION REVISIONS
+
+(Higher the no, latest is the revision)
+
+<img width="403" height="359" alt="image" src="https://github.com/user-attachments/assets/3070cc33-1544-4324-b8d5-b27209663cf2" />
+
+
+## TASK DEFINTION DETAILS
+
+<img width="513" height="354" alt="image" src="https://github.com/user-attachments/assets/9fa1f5c9-a856-409d-85f1-a83128bcf550" />
+
+
+## CLUSTERS
+
+<img width="521" height="329" alt="image" src="https://github.com/user-attachments/assets/ba9d1a1d-1d25-48c3-8f42-84df3a564580" />
+
+
+<img width="710" height="379" alt="image" src="https://github.com/user-attachments/assets/f6632d65-c985-48a1-8fa4-e85a7265f4bb" />
+
+
+## SERVICE SPECIFICDETAILS
+
+<img width="465" height="187" alt="image" src="https://github.com/user-attachments/assets/c3eeebb8-cc0c-4f41-a6a0-47e753d5540d" />
+
+<img width="594" height="181" alt="image" src="https://github.com/user-attachments/assets/a614a1e9-ab12-480c-9089-e1db792292de" />
+
+<img width="353" height="333" alt="image" src="https://github.com/user-attachments/assets/6310cc09-777c-4bdb-bb85-027ca65d62ee" />
+
+
+
+## VIEWING THE APPLICATION
+
+(PUBLIC-IP: PORT eg: 44.211.129.14:3000)
+
+<img width="547" height="220" alt="image" src="https://github.com/user-attachments/assets/27af89ec-ebf9-4613-991f-e21982710abf" />
+
+
+# DELETING THE CLUSTER (As we would be crwting clusters from scratch without Quickstart Wizard)
+
+1. **Deleting Task**
+
+- GO TO CLUSTERS > DEFAULT
+- SELECT SERVICE and Click on DELETE
+
+<img width="222" height="117" alt="image" src="https://github.com/user-attachments/assets/5fa4ce4c-0a61-4472-a593-7168684d14e5" />
+
+<img width="353" height="211" alt="image" src="https://github.com/user-attachments/assets/b711a5ee-bd8b-4be5-911e-ec8ed46a7f3f" />
+
+<img width="522" height="156" alt="image" src="https://github.com/user-attachments/assets/38dffc1a-d314-4809-a11f-48eaf6298bc9" />
+
+2. **DELETE CLUSTER As Well**
+   
+<img width="593" height="264" alt="image" src="https://github.com/user-attachments/assets/cbc3fa0e-a405-47f1-bf56-fbddb4cbf0aa" />
+
+<img width="381" height="248" alt="image" src="https://github.com/user-attachments/assets/f0ec641d-20a1-40f8-a029-70c50b17c757" />
+
+
+
+
+# CREATING CLUSTER
+
+<img width="528" height="284" alt="image" src="https://github.com/user-attachments/assets/21a48346-4208-46b9-87a0-d946a49b1e54" />
