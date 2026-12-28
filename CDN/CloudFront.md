@@ -139,3 +139,384 @@ Once that’s done, you’re ready to set up your CloudFront distro.
 <img width="719" height="417" alt="image" src="https://github.com/user-attachments/assets/d233e901-23a1-4954-8875-ee43e2b8e751" />
 
 <img width="606" height="389" alt="image" src="https://github.com/user-attachments/assets/38c22f05-0ebb-41f6-a460-a5409bce6810" />
+
+
+
+# **AWS CloudFront – Complete Notes (Timestamp-Synced)**
+
+## **1. What is Amazon CloudFront?**
+
+00:00 – 01:39
+
+**Amazon CloudFront** is AWS's Content Delivery Network (CDN) service. It delivers content to users from geographically distributed Edge Locations, reducing latency and improving content delivery speed.
+
+### **Problem CloudFront solves**
+
+Consider:
+
+- A website hosted on an EC2 instance in the USA.
+- A user accessing the website from Jaipur, India.
+- Every request travels from India to the USA and the response travels back.
+
+This introduces network latency.
+
+| User location      | Experience     |
+| ------------------ | -------------- |
+| USA                | Lower latency  |
+| India              | Higher latency |
+| Nepal / Bangladesh | Higher latency |
+
+The problem is that users far away from the origin server experience slower content delivery.
+
+## **2. How CloudFront Works**
+
+01:39 – 04:25
+
+[A Comprehensive Guide to Resilient Architecture in AWS - Cevo](https://images.openai.com/static-rsc-4/tu_Wbfv3ilOnnwQx5U0LcftxuqaTSTOyAjttSUr85dpRbnUBI2rM9qj73y46FVIWHEAH3-CKCghGxQqa3yk6BXIb6LLhk5VWes6zhQ7ttG8jmtPKT8ZNH9SeR9a5nFZqIWbIazhOSpcteAgedcNwVE-XFwXQ4Svnym-QmI0DKUk?purpose=inline)
+
+[cevo.com.au](https://cevo.com.au/post/a-comprehensive-guide-to-resilient-architecture-in-aws/?utm_source=chatgpt.com)
+
+CloudFront solves this problem using geographically distributed Edge Locations.
+
+### **Request flow**
+
+1. A user in Jaipur requests a webpage.
+2. The request is routed to an appropriate CloudFront Edge Location.
+3. CloudFront checks whether the requested content is already cached.
+4. If the content exists in the cache, CloudFront returns it directly.
+5. If the content is not cached, CloudFront fetches it from the Origin Server.
+6. CloudFront returns the response to the user and caches the content according to its caching configuration.
+
+### **Two important scenarios**
+
+**Scenario 1: Cache Hit**
+
+- Requested content already exists at the Edge Location.
+- CloudFront serves it directly.
+- No request to the origin is necessary.
+
+**Scenario 2: Cache Miss**
+
+- Requested content does not exist in the Edge Location cache.
+- CloudFront requests it from the Origin Server.
+- The response is delivered to the user and may be cached.
+
+**Important terminology:**
+
+- Origin Server: The original server hosting your application or content.
+- Edge Location: A CloudFront location that caches and delivers content.
+- Cache Hit: Requested content is available in the cache.
+- Cache Miss: Requested content must be fetched from the origin.
+
+## **3. What Content Can CloudFront Deliver?**
+
+03:54 – 04:25 | 06:20 – 09:26
+
+CloudFront supports different types of content:
+
+| Content type    | Examples                          |
+| --------------- | --------------------------------- |
+| Static content  | Images, CSS, JavaScript, HTML     |
+| Dynamic content | API responses, personalized pages |
+| Large files     | Downloads, documents              |
+| Media streaming | Videos, online classes, tutorials |
+
+CloudFront can also accelerate video delivery by caching and delivering video segments from Edge Locations.
+
+**Note:** Dynamic content can also be delivered through CloudFront, but caching depends on the cache policy and application requirements. Not all dynamic responses should be cached.
+
+## **4. Large File Delivery and Streaming**
+
+04:25 – 05:48
+
+Consider a 1 GB file stored on an Origin Server in the USA.
+
+A common misconception is that CloudFront must download the entire file before delivering it to the user.
+
+This is not how normal streaming delivery works.
+
+CloudFront can begin forwarding the response to the user as data arrives from the origin, rather than waiting for the complete file to download.
+
+This reduces perceived waiting time.
+
+**Key takeaway:** CloudFront supports streaming delivery of large responses.
+
+## **5. Benefits and Use Cases**
+
+05:48 – 09:26
+
+### **Benefits**
+
+- Reduced latency through geographically distributed delivery.
+- Reduced repeated requests to the Origin Server through caching.
+- Improved website performance.
+- Better content delivery for globally distributed users.
+- Support for static and dynamic content.
+- Improved video and media delivery.
+
+### **Real-world use cases**
+
+1. E-commerce websites – Deliver product images and other assets faster.
+2. Blogging websites – Deliver images, CSS and JavaScript.
+3. Video platforms – Deliver video content to users globally.
+4. Online learning platforms – Stream tutorials and recorded classes.
+5. API acceleration – Improve delivery of API responses where appropriate.
+
+**SEO clarification:** Faster website performance can contribute to better user experience and search performance, but CloudFront alone does not guarantee higher Google rankings.
+
+## **6. Hands-on: Creating a CloudFront Distribution**
+
+09:26 – 11:07
+
+The instructor starts with an existing EC2 instance running a web server.
+
+### **Existing architecture**
+
+[Setting Up NGINX Web Server on AWS EC2: My HNG DevOps Stage 0 Experience | by Richard Atodo | Medium](https://images.openai.com/static-rsc-4/y22yCYDf7zGOWDcBdWjg9oE3wGyiCeZuVSTupEpPrHDzXUdRvEa7L3tPG_RiY4wXJehklEqMzdTw7O91hwo6EBQRFRX6Q5xiuypnZIWpeAem9-lpOr6I286KKY_d7UH-UgS9Cy-49YgFnAV-QnJuPG3JEj9OCCwCX51plckVcds?purpose=inline)
+
+[medium.com](https://medium.com/%40richard.atodo/setting-up-nginx-web-server-on-aws-ec2-my-hng-devops-stage-0-experience-b6f08689c49b?utm_source=chatgpt.com)
+
+- EC2 instance is running.
+- Nginx is installed as the web server.
+- The website is accessible through the EC2 public DNS.
+- The browser Network tab is used to inspect HTTP response headers.
+
+The original response is recorded for comparison after CloudFront configuration.
+
+## **7. Configuring CloudFront Distribution**
+
+11:07 – 15:47
+
+[Part 2 - Serve Website via Content Distribution Network](https://images.openai.com/static-rsc-4/LxiTo7CoztQryPjxRF58aQIAFSIFIk4Vtp53o4PICECaGXsPtpvV082yYfGvG9lM8-kmL_fdPyFS__I7GINwohJ7X1E7aDREB8wanY637Qu58Ytug1TKFTRuHnCgb42mdfHgZ2lHDEP9_fKaiUEoJZyx9mnp37F0aa-SIAhYIUE?purpose=inline)
+
+[slsdeploy.com](https://www.slsdeploy.com/blog/deploy-static-website-to-AWS/02-serve-website-via-cdn?utm_source=chatgpt.com)
+
+A **Distribution** is the CloudFront configuration that defines how content is delivered from an origin to users.
+
+### **7.1 Origin Domain**
+
+The first configuration is the Origin Domain.
+
+An origin can be:
+
+- Amazon S3 bucket
+- EC2 instance
+- Application Load Balancer
+- API Gateway
+- Media storage services
+
+In this demonstration, the EC2 instance's public DNS name is used.
+
+**Important:** Enter the domain name, not the complete URL.
+
+### **7.2 Origin Protocol Policy**
+
+The instructor selects HTTP because the EC2 web server is serving HTTP traffic.
+
+CloudFront supports HTTP and HTTPS communication with origins.
+
+For production applications, HTTPS should generally be preferred.
+
+### **7.3 Origin Path**
+
+An optional path can be configured to point CloudFront to a specific directory on the origin.
+
+For example:
+
+```plaintext
+Origin domain: example.com
+Origin path: /files
+
+CloudFront request:
+https://distribution.cloudfront.net/dogs.txt
+
+Origin request:
+/files/dogs.txt
+```
+
+### **7.4 Custom Headers**
+
+Custom headers can be added to requests sent from CloudFront to the Origin Server.
+
+Example:
+
+```plaintext
+Header: X-Custom-Header
+Value: secret-value
+```
+
+The application can check this header and reject requests that do not contain the expected value.
+
+This is one possible additional layer of origin protection.
+
+**Important:** A custom header alone is not sufficient security. It should be combined with proper origin access restrictions.
+
+### **7.5 Cache Policy**
+
+A Cache Policy determines how CloudFront caches objects.
+
+Important configurations include:
+
+| Setting     | Meaning                             |
+| ----------- | ----------------------------------- |
+| Minimum TTL | Minimum time an object stays cached |
+| Default TTL | Default caching duration            |
+| Maximum TTL | Maximum permitted caching duration  |
+
+TTL stands for **Time To Live**.
+
+TTL is measured in seconds.
+
+Example:
+
+```plaintext
+Minimum TTL: 0
+Default TTL: 3600
+Maximum TTL: 86400
+```
+
+This represents a default caching duration of one hour, with a maximum of 24 hours.
+
+The actual caching behavior also depends on origin cache headers and the configured policy.
+
+### **7.6 Distribution Deployment**
+
+15:17 – 18:04
+
+After creating the distribution, its status initially shows Deploying.
+
+Why?
+
+CloudFront must propagate the distribution configuration across its global infrastructure.
+
+**Important distinction:**
+
+- Distribution configuration is propagated globally.
+- Website content is not automatically copied to every Edge Location.
+- Content is fetched and cached when users request it, subject to caching behavior.
+
+Once deployment is complete, CloudFront provides a distribution domain name.
+
+Example:
+
+```plaintext
+https://d123456789.cloudfront.net
+```
+
+Users can access the application through this domain.
+
+## **8. Understanding CloudFront Response Headers**
+
+18:04 – 19:34
+
+The instructor compares the original EC2 response with the CloudFront response.
+
+Two important headers:
+
+| Header                          | Meaning                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `X-Cache: Miss from cloudfront` | Content was not available in the cache and was fetched from the origin. |
+| `X-Cache: Hit from cloudfront`  | Content was served from the CloudFront cache.                           |
+
+### **Demonstration**
+
+**First request:**
+
+```plaintext
+X-Cache: Miss from cloudfront
+```
+
+CloudFront fetches the requested content from EC2.
+
+**Second request:**
+
+```plaintext
+X-Cache: Hit from cloudfront
+```
+
+CloudFront serves the cached content.
+
+This demonstrates the basic caching mechanism.
+
+## **9. Interview Question: How Do You Prevent Direct Access to Your Origin?**
+
+Important – 19:34 onwards
+
+The instructor ends with an important interview question.
+
+**Question:**
+
+You have an EC2 instance or Load Balancer with CloudFront configured in front of it. What prevents users from bypassing CloudFront and directly accessing the origin server?
+
+### **Problem**
+
+Even after configuring CloudFront, the EC2 instance might still have a publicly accessible IP address or DNS name.
+
+A user could directly access:
+
+```plaintext
+http://ec2-public-dns
+```
+
+This bypasses CloudFront.
+
+Consequences:
+
+- CloudFront caching can be bypassed.
+- Origin protection is weakened.
+- Direct traffic can increase origin load.
+
+### **Possible solutions**
+
+**1. Restrict EC2 Security Group access**
+
+Allow inbound HTTP/HTTPS traffic only from the AWS-managed CloudFront origin-facing prefix list, where applicable.
+
+**2. Custom Origin Header**
+
+Configure CloudFront to send a secret custom header to the origin.
+
+Configure the application or reverse proxy to reject requests without the expected header.
+
+**3. Use AWS WAF**
+
+Attach AWS WAF to CloudFront to filter unwanted incoming requests.
+
+**4. Use an Application Load Balancer**
+
+Place an ALB in front of the application and restrict its access to CloudFront-originated traffic.
+
+**Important:** For S3 origins, use Origin Access Control (OAC) to restrict access to CloudFront rather than making the bucket public.
+
+## **10. Important AWS Exam Takeaways**
+
+| Concept       | Remember                                   |
+| ------------- | ------------------------------------------ |
+| CloudFront    | AWS CDN                                    |
+| Distribution  | CloudFront delivery configuration          |
+| Origin        | Original source of content                 |
+| Edge Location | Location used to cache and deliver content |
+| Cache Hit     | Content served from cache                  |
+| Cache Miss    | Content fetched from origin                |
+| TTL           | How long content can remain cached         |
+| Origin Path   | Optional path appended to origin requests  |
+| Custom Header | Additional header sent to origin           |
+| Deployment    | Distribution configuration propagation     |
+| OAC           | Secure access to S3 origins                |
+| AWS WAF       | Web application firewall                   |
+
+## **11. Video Timeline – Quick Revision**
+
+| Timestamp   | Topic                                          |
+| ----------- | ---------------------------------------------- |
+| 00:00–01:39 | CloudFront introduction and latency problem    |
+| 01:39–04:25 | Edge Locations and caching mechanism           |
+| 04:25–05:48 | Large file delivery and streaming              |
+| 05:48–09:26 | Benefits and real-world use cases              |
+| 09:26–11:07 | Existing EC2 and Nginx setup                   |
+| 11:07–15:47 | Distribution, origin, headers and cache policy |
+| 15:47–18:04 | Deployment and propagation                     |
+| 18:04–19:34 | Cache Hit and Cache Miss demonstration         |
+| 19:34–20:47 | Preventing direct access to the origin         |
+
+**My recommendation for AWS Solutions Architect / DevOps Professional preparation:** Pay particular attention to caching policies, TTL, cache invalidation, origin protection, OAC, ALB integration and CloudFront with S3. These are more valuable to understand deeply than memorizing the number of Edge Locations.
